@@ -17,44 +17,61 @@ jobs:
       - name: Checkout website
         uses: actions/checkout@v4
 
-      - name: Check API key
-        env:
-          FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
-        run: |
-          if [ -z "$FOOTBALL_API_KEY" ]; then
-            echo "ERROR: API key is missing."
-            exit 1
-          fi
-
       - name: Download football matches
         env:
           FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
         run: |
           set -euo pipefail
 
+          if [ -z "${FOOTBALL_API_KEY:-}" ]; then
+            echo "ERROR: FOOTBALL_API_KEY is missing."
+            exit 1
+          fi
+
           mkdir -p data
 
           START=$(date -u +%F)
           END=$(date -u -d "+30 days" +%F)
 
-          echo "Downloading matches from $START to $END"
+          echo "Requesting matches from $START to $END"
 
-          curl --fail --silent --show-error \
-            --retry 3 \
-            --retry-delay 5 \
+          HTTP_CODE=$(curl -sS \
+            -o response.json \
+            -w "%{http_code}" \
             --get "https://api.football-data.org/v4/matches" \
             --data-urlencode "dateFrom=$START" \
             --data-urlencode "dateTo=$END" \
-            -H "X-Auth-Token: $FOOTBALL_API_KEY" \
-            -o data/matches.json
+            -H "X-Auth-Token: $FOOTBALL_API_KEY")
 
-          python3 -c '
+          echo "HTTP status: $HTTP_CODE"
+          echo "API response:"
+          cat response.json
+
+          if [ "$HTTP_CODE" != "200" ]; then
+            echo "ERROR: Football API request failed."
+            exit 1
+          fi
+
+          python3 - <<'PY'
           import json
-          with open("data/matches.json", encoding="utf-8") as f:
-              data = json.load(f)
-          assert isinstance(data.get("matches"), list), "Invalid matches data"
-          print("Matches downloaded:", len(data["matches"]))
-          '
+          import sys
+
+          try:
+              with open("response.json", encoding="utf-8") as f:
+                  data = json.load(f)
+
+              if not isinstance(data.get("matches"), list):
+                  raise ValueError("Invalid matches response")
+
+              with open("data/matches.json", "w", encoding="utf-8") as f:
+                  json.dump(data, f, ensure_ascii=False, indent=2)
+
+              print("Matches saved:", len(data["matches"]))
+
+          except Exception as error:
+              print("DATA ERROR:", error)
+              sys.exit(1)
+          PY
 
       - name: Save updated matches
         run: |
