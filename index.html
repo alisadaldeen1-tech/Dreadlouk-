@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DREADLOUK</title>
+
+<style>
+body {
+  background: #101820;
+  color: white;
+  text-align: center;
+  font-family: Arial;
+  margin: 0;
+  padding: 20px;
+}
+h1 {
+  color: #00e676;
+  font-size: 36px;
+}
+.card {
+  background: #202b35;
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 15px;
+}
+input, select, button {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  margin: 12px 0;
+  border-radius: 9px;
+  font-size: 17px;
+}
+button {
+  background: #00e676;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+#result {
+  color: #00e676;
+}
+</style>
+</head>
+
+<body>
+
+<h1>DREADLOUK ⚽</h1>
+<p>توقعات كرة القدم اليومية</p>
+
+<div class="card">
+<h2>⚽ مباراة اليوم</h2>
+<h3>ريال مدريد × برشلونة</h3>
+<p>شاركنا توقعك للمباراة</p>
+
+<input id="name" placeholder="اكتب اسمك">
+
+<select id="team">
+<option value="">اختر توقعك</option>
+<option>ريال مدريد</option>
+<option>برشلونة</option>
+<option>تعادل</option>
+</select>
+
+<input id="score" placeholder="النتيجة المتوقعة مثال 2-1">
+
+<button onclick="sendPrediction()">إرسال التوقع</button>
+
+<p id="result"></p>
+</div>
+
+<script>
+function sendPrediction() {
+  let name = document.getElementById("name").value;
+  let team = document.getElementById("team").value;
+  let score = document.getElementById("score").value;
+
+  if (!name || !team || !score) {
+    alert("يرجى تعبئة جميع الخانات");
+    return;
+  }
+
+  document.getElementById("result").innerText =
+    "شكراً " + name + "، تم تسجيل توقعك: " +
+    team + " بنتيجة " + score;
+}
+</script>
+
+</body>
+</html>
