@@ -17,14 +17,14 @@ jobs:
       - name: تنزيل ملفات الموقع
         uses: actions/checkout@v4
 
-      - name: جلب مباريات الثلاثين يوماً القادمة
+      - name: جلب مباريات كرة القدم
         env:
           FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
         run: |
-          set -e
+          set -euo pipefail
 
-          if [ -z "$FOOTBALL_API_KEY" ]; then
-            echo "مفتاح API غير موجود"
+          if [ -z "${FOOTBALL_API_KEY:-}" ]; then
+            echo "خطأ: لم يتم العثور على مفتاح FOOTBALL_API_KEY."
             exit 1
           fi
 
@@ -33,30 +33,64 @@ jobs:
           START=$(date -u +%F)
           END=$(date -u -d "+30 days" +%F)
 
-          curl --fail --silent --show-error \
-            "https://api.football-data.org/v4/matches?dateFrom=$START&dateTo=$END" \
-            -H "X-Auth-Token: $FOOTBALL_API_KEY" \
-            -o data/matches.json
+          echo "جلب المباريات من $START إلى $END"
 
-          if ! jq -e '.matches | type == "array"' data/matches.json >/dev/null; then
-            echo "استجابة المباريات غير صحيحة"
-            cat data/matches.json
+          HTTP_CODE=$(curl -sS \
+            -o response.json \
+            -w "%{http_code}" \
+            --get "https://api.football-data.org/v4/matches" \
+            --data-urlencode "dateFrom=$START" \
+            --data-urlencode "dateTo=$END" \
+            -H "X-Auth-Token: $FOOTBALL_API_KEY")
+
+          echo "رمز استجابة الخادم: $HTTP_CODE"
+
+          if [ "$HTTP_CODE" != "200" ]; then
+            echo "فشل جلب المباريات. تفاصيل رد الخادم:"
+            cat response.json
             exit 1
           fi
 
-          echo "عدد المباريات:"
-          jq '.matches | length' data/matches.json
+          python3 - <<'PY'
+          import json
+          import sys
 
-      - name: حفظ التحديثات
+          try:
+              with open("response.json", "r", encoding="utf-8") as f:
+                  data = json.load(f)
+
+              if not isinstance(data, dict):
+                  raise ValueError("البيانات المستلمة ليست بصيغة صحيحة")
+
+              if "matches" not in data:
+                  raise ValueError("لم نجد قائمة المباريات في رد الخادم")
+
+              if not isinstance(data["matches"], list):
+                  raise ValueError("قائمة المباريات ليست بصيغة صحيحة")
+
+              with open("data/matches.json", "w", encoding="utf-8") as f:
+                  json.dump(data, f, ensure_ascii=False, indent=2)
+
+              print("تم حفظ ملف المباريات بنجاح")
+              print("عدد المباريات:", len(data["matches"]))
+
+          except Exception as e:
+              print("خطأ في معالجة البيانات:", str(e))
+              sys.exit(1)
+          PY
+
+      - name: حفظ التحديثات في GitHub
         run: |
+          set -e
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git add data/matches.json
 
-          if ! git diff --cached --quiet; then
+          if git diff --cached --quiet; then
+            echo "لا توجد تغييرات جديدة في المباريات."
+          else
             git commit -m "تحديث مباريات كرة القدم"
             git push
-          else
-            echo "لا توجد تغييرات جديدة"
           fi
