@@ -3,519 +3,261 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071525">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DREADLOUK | عالم كرة القدم</title>
-
 <style>
-:root{
- --bg:#071525;
- --panel:#10243a;
- --panel2:#17334d;
- --cyan:#10d9e8;
- --white:#f5f8fc;
- --muted:#a9bdcf;
- --line:#24415b;
-}
 *{box-sizing:border-box}
-body{
- margin:0;
- background:var(--bg);
- color:var(--white);
- font-family:Arial,sans-serif;
-}
-header{
- background:#0b1c2e;
- border-bottom:1px solid var(--line);
- padding:17px 5%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:15px;
- flex-wrap:wrap;
-}
-.logo{font-size:26px;font-weight:900;color:var(--cyan)}
-nav{display:flex;gap:15px;flex-wrap:wrap}
-nav a{color:#d7e5ef;text-decoration:none;font-size:14px}
-nav a:hover{color:var(--cyan)}
-.hero{
- padding:45px 7%;
- background:radial-gradient(ellipse at 80% 10%,#14516a,transparent 55%),
- linear-gradient(120deg,#0b2035,#071525);
-}
-.hero small{color:var(--cyan);font-weight:bold}
-.hero h1{font-size:clamp(35px,6vw,58px);margin:14px 0}
-.hero p{color:var(--muted);line-height:1.9;max-width:650px}
-.container{max-width:1250px;margin:auto;padding:20px 5%}
-.section{margin:32px 0}
-.heading{display:flex;align-items:center;gap:10px;margin-bottom:17px}
-.heading:before{content:"";width:5px;height:26px;background:var(--cyan);border-radius:8px}
-.heading h2{font-size:21px;margin:0}
-.info{
- background:var(--panel);
- border:1px solid var(--line);
- padding:13px;
- border-radius:11px;
- color:var(--muted);
- font-size:13px;
- line-height:1.8;
-}
-.date-strip{
- display:flex;gap:9px;overflow-x:auto;
- padding:10px 2px 17px;
- scrollbar-width:thin;
-}
-.date-item{
- flex:0 0 75px;text-align:center;padding:12px 5px;
- border:1px solid var(--line);border-radius:12px;
- background:var(--panel);color:white;cursor:pointer;
-}
-.date-item.active{background:var(--cyan);color:#071525;border-color:var(--cyan)}
-.date-item strong{display:block;font-size:23px;margin:7px 0}
-.date-item small{font-size:11px}
-.selected-date{color:var(--cyan);margin:8px 0 15px}
-.filters{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
- gap:10px;margin:15px 0;
-}
-select,input{
- width:100%;padding:13px;border-radius:9px;
- border:1px solid var(--line);
- background:var(--panel);color:white;font-size:14px;
-}
-.card{
- background:var(--panel);
- border:1px solid var(--line);
- border-radius:14px;
- padding:17px;
- margin:10px 0;
-}
-.match{
- display:grid;
- grid-template-columns:1fr 100px 1fr;
- align-items:center;
- gap:10px;padding:17px 10px;
- background:var(--panel);
- border:1px solid var(--line);
- border-radius:13px;margin:10px 0;
-}
-.team{text-align:center;font-weight:bold;line-height:1.7}
-.team img{
- display:block;width:36px;height:36px;
- object-fit:contain;margin:0 auto 7px;
-}
-.match-info{text-align:center;color:var(--cyan);font-size:13px;line-height:1.8}
-.match-info strong{display:block;font-size:18px}
-.status{
- display:inline-block;padding:4px 8px;
- border-radius:7px;font-size:11px;
- background:var(--panel2);color:var(--cyan);
-}
-.competition{display:flex;align-items:center;gap:10px}
-.competition img{width:35px;height:35px;object-fit:contain}
-.cards{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
- gap:13px;
-}
-.empty{
- text-align:center;padding:25px;
- color:var(--muted);background:var(--panel);
- border-radius:12px;line-height:2;
-}
-footer{
- text-align:center;padding:30px;
- background:#0b1c2e;color:var(--muted);
- margin-top:40px;line-height:1.9;
-}
-@media(max-width:600px){
- header{justify-content:center}
- nav{justify-content:center}
- .hero{padding:35px 6%}
- .match{grid-template-columns:1fr 75px 1fr;font-size:12px}
- .team img{width:30px;height:30px}
-}
+body{margin:0;background:#07111f;color:#f5f7fb;font-family:Arial,sans-serif}
+header{background:#0d1d30;padding:22px 15px;text-align:center;border-bottom:2px solid #00c8d7}
+header h1{margin:0;color:#00d5e5;font-size:30px;letter-spacing:2px}
+header p{color:#aab8ca;margin:9px 0 0}
+nav{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:14px}
+nav button,.filter button{background:#142941;color:white;border:1px solid #28435f;border-radius:9px;padding:10px 15px;cursor:pointer}
+nav button.active,.filter button.active{background:#00bcca;color:#06131e;border-color:#00bcca}
+main{max-width:950px;margin:auto;padding:12px}
+h2{font-size:20px;color:#00d5e5;margin:20px 0 12px}
+.panel{background:#102238;border:1px solid #213b56;border-radius:13px;padding:14px;margin-bottom:15px}
+.filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+input{background:#071727;border:1px solid #29445f;color:white;padding:11px;border-radius:9px;min-width:180px;flex:1}
+.datebar{display:flex;gap:8px;overflow-x:auto;padding:8px 0 14px}
+.datebar button{flex:0 0 auto;background:#142941;color:white;border:1px solid #29445f;border-radius:9px;padding:10px;min-width:75px}
+.datebar button.active{background:#00c8d7;color:#07111f}
+.match{background:#102238;border:1px solid #203b57;border-radius:12px;padding:14px;margin:10px 0}
+.competition{color:#00d5e5;font-size:13px;margin-bottom:13px}
+.teams{display:grid;grid-template-columns:1fr 75px 1fr;align-items:center;text-align:center;gap:8px}
+.team{font-weight:bold;font-size:14px}
+.team img{width:34px;height:34px;object-fit:contain;display:block;margin:0 auto 7px}
+.score{font-size:22px;font-weight:bold}
+.status{color:#9db0c5;font-size:12px;margin-top:12px;text-align:center}
+.empty{text-align:center;color:#aab8ca;padding:28px 8px}
+footer{text-align:center;color:#8094aa;padding:25px;font-size:12px}
+.small{color:#9db0c5;font-size:13px}
 </style>
 </head>
-
 <body>
 
 <header>
- <div class="logo">DREADLOUK ⚽</div>
- <nav>
-  <a href="#matches">المباريات</a>
-  <a href="#leagues">الدوريات</a>
-  <a href="#standings">الترتيب</a>
-  <a href="#teams">الفرق</a>
-  <a href="#players">اللاعبون</a>
- </nav>
+<h1>DREADLOUK ⚽</h1>
+<p>عالم كرة القدم بين يديك</p>
 </header>
 
-<section class="hero">
- <small>عالم كرة القدم بين يديك</small>
- <h1>DREADLOUK ⚽</h1>
- <p>تابع المباريات والنتائج والبطولات المتاحة، واختر التاريخ الذي تريد مشاهدته.</p>
- <div id="clock"></div>
+<nav>
+<button class="active" data-page="matches">المباريات</button>
+<button data-page="leagues">البطولات</button>
+<button data-page="about">حول الموقع</button>
+</nav>
+
+<main>
+<section id="matches">
+<div class="panel">
+<h2>📅 مباريات كرة القدم</h2>
+<p class="small">مباريات اليوم والأيام القادمة حسب البيانات المتاحة.</p>
+<div class="filter">
+<input id="search" type="search" placeholder="ابحث عن فريق...">
+<button id="allBtn" class="active">كل المباريات</button>
+<button id="liveBtn">المباشرة</button>
+</div>
+<div class="datebar" id="dates"></div>
+<div id="matchList"><div class="empty">جارٍ تحميل المباريات...</div></div>
+</div>
 </section>
 
-<main class="container">
-
-<section class="section" id="matches">
- <div class="heading"><h2>مباريات الشهر</h2></div>
-
- <div class="info">
- اختر يوماً من التقويم لمشاهدة المباريات المتاحة.
- الأوقات حسب توقيت جهازك المحلي.
- </div>
-
- <div id="dateStrip" class="date-strip"></div>
- <div id="selectedDate" class="selected-date"></div>
-
- <div class="filters">
-  <select id="leagueFilter">
-   <option value="all">جميع البطولات</option>
-  </select>
-  <input id="teamSearch" placeholder="ابحث عن فريق..." type="search">
- </div>
-
- <div id="dataStatus" class="info">جارٍ تحميل المباريات...</div>
- <div id="matchList"></div>
+<section id="leagues" hidden>
+<div class="panel">
+<h2>🏆 البطولات</h2>
+<div id="leagueList" class="empty">ستظهر البطولات عند توفر بيانات المباريات.</div>
+</div>
 </section>
 
-<section class="section" id="leagues">
- <div class="heading"><h2>الدوريات والبطولات</h2></div>
- <div id="leagueList" class="cards">
-  <div class="empty">جارٍ تحميل البطولات.</div>
- </div>
+<section id="about" hidden>
+<div class="panel">
+<h2>عن DREADLOUK</h2>
+<p>منصة لمتابعة أخبار ومعلومات كرة القدم والمباريات والنتائج والبطولات.</p>
+<p class="small">يتم عرض البيانات المتاحة من مصدر المباريات المتصل بالموقع.</p>
+</div>
 </section>
-
-<section class="section" id="standings">
- <div class="heading"><h2>ترتيب الفرق</h2></div>
- <div class="empty">
- هذا القسم يحتاج ربط بيانات الترتيب لكل بطولة.
- </div>
-</section>
-
-<section class="section" id="teams">
- <div class="heading"><h2>الفرق</h2></div>
- <div class="empty">
- سنضيف صفحات الفرق وتفاصيلها في مرحلة الربط التالية.
- </div>
-</section>
-
-<section class="section" id="players">
- <div class="heading"><h2>اللاعبون</h2></div>
- <div class="empty">
- بيانات اللاعبين وصورهم تحتاج مصدراً إضافياً.
- </div>
-</section>
-
 </main>
 
-<footer>
- <div class="logo">DREADLOUK ⚽</div>
- معلومات كرة القدم
- <br>
- <span id="lastUpdate">لم يتم تحميل البيانات بعد</span>
-</footer>
+<footer>DREADLOUK © 2026 — جميع الحقوق محفوظة</footer>
 
 <script>
 const DATA_URL = "./data/matches.json";
 
-let matches = [];
-let selectedDate = dateKey(new Date());
-
-function dateKey(date){
- return date.getFullYear()+"-"+
-  String(date.getMonth()+1).padStart(2,"0")+"-"+
-  String(date.getDate()).padStart(2,"0");
+const today = new Date();
+const dates = [];
+for(let i=0;i<30;i++){
+  const d=new Date(today);
+  d.setDate(today.getDate()+i);
+  dates.push(d);
 }
 
-function updateClock(){
- document.getElementById("clock").textContent =
-  "التوقيت المحلي: "+new Intl.DateTimeFormat("ar",{
-   dateStyle:"medium",timeStyle:"medium"
-  }).format(new Date());
+let matches=[];
+let selectedDate=localDate(today);
+let liveOnly=false;
+
+function localDate(d){
+  const y=d.getFullYear();
+  const m=String(d.getMonth()+1).padStart(2,"0");
+  const day=String(d.getDate()).padStart(2,"0");
+  return `${y}-${m}-${day}`;
 }
-updateClock();
-setInterval(updateClock,1000);
 
-function buildCalendar(){
- const strip=document.getElementById("dateStrip");
- strip.innerHTML="";
+function safe(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
 
- for(let i=0;i<30;i++){
-  const date=new Date();
-  date.setHours(12,0,0,0);
-  date.setDate(date.getDate()+i);
+function makeDates(){
+  const box=document.getElementById("dates");
+  box.innerHTML="";
+  dates.forEach((d)=>{
+    const key=localDate(d);
+    const b=document.createElement("button");
+    b.textContent=i18nDate(d);
+    b.className=key===selectedDate?"active":"";
+    b.onclick=()=>{
+      selectedDate=key;
+      liveOnly=false;
+      document.getElementById("liveBtn").classList.remove("active");
+      document.getElementById("allBtn").classList.add("active");
+      makeDates();
+      render();
+    };
+    box.appendChild(b);
+  });
+}
 
-  const key=dateKey(date);
-  const button=document.createElement("button");
-  button.className="date-item"+(key===selectedDate?" active":"");
+function i18nDate(d){
+  if(localDate(d)===localDate(today))return "اليوم";
+  return new Intl.DateTimeFormat("ar",{day:"numeric",month:"short"}).format(d);
+}
 
-  const weekday=new Intl.DateTimeFormat("ar",{
-   weekday:"short"
-  }).format(date);
+function timeText(value){
+  if(!value)return "الوقت غير محدد";
+  const d=new Date(value);
+  if(Number.isNaN(d.getTime()))return "الوقت غير محدد";
+  return new Intl.DateTimeFormat("ar",{hour:"2-digit",minute:"2-digit"}).format(d);
+}
 
-  button.innerHTML=
-   "<small>"+(i===0?"اليوم":weekday)+"</small>"+
-   "<strong>"+date.getDate()+"</strong>"+
-   "<small>"+(date.getMonth()+1)+"/"+date.getFullYear()+"</small>";
+function isLive(status){
+  return ["IN_PLAY","PAUSED","LIVE"].includes(status);
+}
 
-  button.addEventListener("click",()=>{
-   selectedDate=key;
-   buildCalendar();
-   renderMatches();
+function statusText(m){
+  if(isLive(m.status))return "مباشرة الآن";
+  if(m.status==="FINISHED")return "انتهت المباراة";
+  if(m.status==="POSTPONED")return "تأجلت المباراة";
+  if(m.status==="CANCELLED")return "ألغيت المباراة";
+  return "موعد المباراة: "+timeText(m.utcDate);
+}
+
+function render(){
+  const list=document.getElementById("matchList");
+  const query=document.getElementById("search").value.trim().toLowerCase();
+
+  let filtered=matches.filter(m=>{
+    const date=localDate(new Date(m.utcDate));
+    const home=m.homeTeam?.name||"";
+    const away=m.awayTeam?.name||"";
+    const searchMatch=(home+" "+away).toLowerCase().includes(query);
+    return date===selectedDate && searchMatch && (!liveOnly||isLive(m.status));
   });
 
-  strip.appendChild(button);
- }
+  filtered.sort((a,b)=>new Date(a.utcDate)-new Date(b.utcDate));
 
- const active=strip.querySelector(".active");
- if(active) active.scrollIntoView({
-  behavior:"smooth",block:"nearest",inline:"center"
- });
-}
-
-function localDate(utcDate){
- return dateKey(new Date(utcDate));
-}
-
-function localTime(utcDate){
- return new Intl.DateTimeFormat("ar",{
-  hour:"2-digit",minute:"2-digit"
- }).format(new Date(utcDate));
-}
-
-function statusName(status){
- const names={
-  SCHEDULED:"لم تبدأ",
-  TIMED:"موعد محدد",
-  IN_PLAY:"مباشرة",
-  PAUSED:"استراحة",
-  FINISHED:"انتهت",
-  POSTPONED:"مؤجلة",
-  SUSPENDED:"متوقفة",
-  CANCELED:"ملغاة",
-  AWARDED:"محتسبة"
- };
- return names[status]||status||"غير معروف";
-}
-
-function imageURL(url){
- return typeof url==="string"&&url.startsWith("https://")?url:"";
-}
-
-function makeTeam(name,crest){
- const box=document.createElement("div");
- box.className="team";
-
- const src=imageURL(crest);
- if(src){
-  const img=document.createElement("img");
-  img.src=src;
-  img.alt="";
-  img.loading="lazy";
-  img.onerror=()=>img.remove();
-  box.appendChild(img);
- }
-
- const label=document.createElement("span");
- label.textContent=name||"غير معروف";
- box.appendChild(label);
- return box;
-}
-
-function renderMatches(){
- const list=document.getElementById("matchList");
- const date=new Date(selectedDate+"T12:00:00");
-
- document.getElementById("selectedDate").textContent=
-  "مباريات يوم "+new Intl.DateTimeFormat("ar",{
-   dateStyle:"full"
-  }).format(date);
-
- list.innerHTML="";
-
- const league=document.getElementById("leagueFilter").value;
- const search=document.getElementById("teamSearch").value.trim().toLowerCase();
-
- const filtered=matches.filter(m=>{
-  const matchDay=m.utcDate?localDate(m.utcDate):"";
-  const competitionId=String(m.competition?.id||"");
-  const home=(m.homeTeam?.name||"").toLowerCase();
-  const away=(m.awayTeam?.name||"").toLowerCase();
-
-  return matchDay===selectedDate&&
-   (league==="all"||competitionId===league)&&
-   (!search||home.includes(search)||away.includes(search));
- });
-
- filtered.sort((a,b)=>new Date(a.utcDate)-new Date(b.utcDate));
-
- if(!filtered.length){
-  list.innerHTML='<div class="empty">لا توجد مباريات متاحة لهذا التاريخ ضمن البطولات التي يغطيها المصدر.</div>';
-  return;
- }
-
- filtered.forEach(m=>{
-  const card=document.createElement("div");
-  card.className="card";
-
-  const competition=document.createElement("div");
-  competition.className="competition";
-
-  const emblem=imageURL(m.competition?.emblem);
-  if(emblem){
-   const img=document.createElement("img");
-   img.src=emblem;
-   img.alt="";
-   img.onerror=()=>img.remove();
-   competition.appendChild(img);
+  if(!filtered.length){
+    list.innerHTML='<div class="empty">لا توجد مباريات متاحة لهذا اليوم حالياً.</div>';
+    return;
   }
 
-  const title=document.createElement("strong");
-  title.textContent=m.competition?.name||"بطولة";
-  competition.appendChild(title);
-  card.appendChild(competition);
+  list.innerHTML=filtered.map(m=>{
+    const home=m.homeTeam||{};
+    const away=m.awayTeam||{};
+    const score=m.score?.fullTime||{};
+    const finished=m.status==="FINISHED"||isLive(m.status);
+    const result=finished
+      ? `${score.home??0} - ${score.away??0}`
+      : "VS";
+    const comp=m.competition?.name||"بطولة غير محددة";
 
-  const row=document.createElement("div");
-  row.className="match";
-
-  row.appendChild(makeTeam(m.homeTeam?.name,m.homeTeam?.crest));
-
-  const info=document.createElement("div");
-  info.className="match-info";
-
-  const score=document.createElement("strong");
-  const h=m.score?.fullTime?.home;
-  const a=m.score?.fullTime?.away;
-
-  if(h!==null&&h!==undefined&&a!==null&&a!==undefined){
-   score.textContent=h+" - "+a;
-  }else{
-   score.textContent=localTime(m.utcDate);
-  }
-
-  const status=document.createElement("span");
-  status.className="status";
-  status.textContent=statusName(m.status);
-
-  info.appendChild(score);
-  info.appendChild(status);
-  row.appendChild(info);
-
-  row.appendChild(makeTeam(m.awayTeam?.name,m.awayTeam?.crest));
-
-  card.appendChild(row);
-  list.appendChild(card);
- });
+    return `
+    <article class="match">
+      <div class="competition">🏆 ${safe(comp)}</div>
+      <div class="teams">
+        <div class="team">
+          ${home.crest?`<img src="${safe(home.crest)}" alt="" onerror="this.style.display='none'">`:""}
+          ${safe(home.name||"الفريق الأول")}
+        </div>
+        <div class="score">${result}</div>
+        <div class="team">
+          ${away.crest?`<img src="${safe(away.crest)}" alt="" onerror="this.style.display='none'">`:""}
+          ${safe(away.name||"الفريق الثاني")}
+        </div>
+      </div>
+      <div class="status">${safe(statusText(m))}</div>
+    </article>`;
+  }).join("");
 }
 
 function renderLeagues(){
- const filter=document.getElementById("leagueFilter");
- const list=document.getElementById("leagueList");
- const leagues=new Map();
-
- matches.forEach(m=>{
-  if(m.competition?.id){
-   leagues.set(String(m.competition.id),m.competition);
-  }
- });
-
- filter.innerHTML='<option value="all">جميع البطولات</option>';
- list.innerHTML="";
-
- [...leagues.values()].sort((a,b)=>
-  (a.name||"").localeCompare(b.name||"")
- ).forEach(l=>{
-  const option=document.createElement("option");
-  option.value=String(l.id);
-  option.textContent=l.name;
-  filter.appendChild(option);
-
-  const card=document.createElement("div");
-  card.className="card";
-
-  const emblem=imageURL(l.emblem);
-  if(emblem){
-   const img=document.createElement("img");
-   img.src=emblem;
-   img.alt="";
-   img.style.width="40px";
-   img.onerror=()=>img.remove();
-   card.appendChild(img);
-  }
-
-  const name=document.createElement("h3");
-  name.textContent=l.name||"بطولة";
-  card.appendChild(name);
-
-  card.addEventListener("click",()=>{
-   filter.value=String(l.id);
-   document.getElementById("matches").scrollIntoView({behavior:"smooth"});
-   renderMatches();
-  });
-
-  list.appendChild(card);
- });
-
- if(!leagues.size){
-  list.innerHTML='<div class="empty">لا توجد بطولات ضمن البيانات الحالية.</div>';
- }
+  const names=[...new Set(matches.map(m=>m.competition?.name).filter(Boolean))];
+  const box=document.getElementById("leagueList");
+  box.innerHTML=names.length
+    ? names.map(n=>`<div class="match">${safe(n)}</div>`).join("")
+    : "لا توجد بيانات بطولات حالياً.";
 }
 
 async function loadMatches(){
- const status=document.getElementById("dataStatus");
-
- try{
-  const response=await fetch(DATA_URL+"?v="+Date.now(),{
-   cache:"no-store"
-  });
-
-  if(!response.ok){
-   throw new Error("HTTP "+response.status);
+  const list=document.getElementById("matchList");
+  try{
+    const response=await fetch(DATA_URL+"?v="+Date.now(),{cache:"no-store"});
+    if(!response.ok)throw new Error("ملف البيانات غير موجود");
+    const data=await response.json();
+    if(!Array.isArray(data.matches))throw new Error("صيغة البيانات غير صحيحة");
+    matches=data.matches;
+    makeDates();
+    render();
+    renderLeagues();
+  }catch(error){
+    list.innerHTML=`
+      <div class="empty">
+        لم تصل بيانات المباريات بعد.<br><br>
+        يجب التأكد من وجود الملف:<br>
+        <b>data/matches.json</b><br><br>
+        وتشغيل تحديث المباريات من GitHub.
+      </div>`;
   }
-
-  const data=await response.json();
-
-  if(!Array.isArray(data.matches)){
-   throw new Error("ملف البيانات لا يحتوي على قائمة matches");
-  }
-
-  matches=data.matches;
-  renderLeagues();
-  renderMatches();
-
-  status.textContent=
-   "تم تحميل "+matches.length+" مباراة من مصدر البيانات.";
-
-  document.getElementById("lastUpdate").textContent=
-   "آخر تحميل: "+new Intl.DateTimeFormat("ar",{
-    dateStyle:"medium",timeStyle:"short"
-   }).format(new Date());
-
- }catch(error){
-  console.error(error);
-  status.textContent=
-   "تعذر تحميل ملف المباريات. تحقق من تشغيل التحديث ووجود data/matches.json.";
-
-  document.getElementById("matchList").innerHTML=
-   '<div class="empty">لم يتم تحميل بيانات المباريات. سنعرضها هنا بعد نجاح الربط.</div>';
- }
 }
 
-document.getElementById("leagueFilter")
- .addEventListener("change",renderMatches);
+document.getElementById("search").addEventListener("input",render);
 
-document.getElementById("teamSearch")
- .addEventListener("input",renderMatches);
+document.getElementById("allBtn").onclick=()=>{
+  liveOnly=false;
+  document.getElementById("allBtn").classList.add("active");
+  document.getElementById("liveBtn").classList.remove("active");
+  render();
+};
 
-buildCalendar();
+document.getElementById("liveBtn").onclick=()=>{
+  liveOnly=true;
+  document.getElementById("liveBtn").classList.add("active");
+  document.getElementById("allBtn").classList.remove("active");
+  render();
+};
+
+document.querySelectorAll("nav button").forEach(button=>{
+  button.onclick=()=>{
+    document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+    button.classList.add("active");
+    document.querySelectorAll("main section").forEach(s=>s.hidden=true);
+    document.getElementById(button.dataset.page).hidden=false;
+  };
+});
+
+makeDates();
 loadMatches();
-setInterval(loadMatches,10*60*1000);
+setInterval(loadMatches,5*60*1000);
 </script>
-
 </body>
 </html>
