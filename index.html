@@ -7,119 +7,79 @@
 <title>DREADLOUK | عالم كرة القدم</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d18;color:white;font-family:Arial,sans-serif}
-header{background:#101b30;padding:22px 12px;text-align:center;border-bottom:3px solid #00c2d2}
-.logo{font-size:30px;font-weight:bold;color:#00c2d2}
-header p{color:#ddd}
-nav{display:flex;justify-content:center;flex-wrap:wrap;background:#14233b;gap:8px;padding:12px}
-nav a{color:white;text-decoration:none;padding:9px 12px;border-radius:7px}
-nav a:hover{background:#00aebe}
-.hero{text-align:center;padding:45px 15px;background:linear-gradient(135deg,#101b30,#07516b)}
-.hero h1{font-size:29px;color:#00d5e5}
-.hero p{color:#eee;line-height:1.8}
-section{padding:28px 15px;max-width:1000px;margin:auto}
-h2{color:#00d5e5;border-right:4px solid #00d5e5;padding-right:12px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.card{background:#14233b;padding:18px;border-radius:12px;border:1px solid #263c58}
-.card h3{color:#00d5e5}
-.card p{color:#ddd;line-height:1.7}
-.tag{color:#00d5e5;font-weight:bold}
-footer{text-align:center;background:#101b30;padding:25px;color:#bbb}
+body{margin:0;background:#071321;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;background:#0c1d30;border-bottom:1px solid #18334c}
+.logo{font-size:25px;font-weight:900;color:#12d9e8;letter-spacing:1px}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:#d7e5ef;text-decoration:none;font-size:14px}
+.hero{padding:65px 7%;background:radial-gradient(circle at 80% 20%,#12465a,#071321 60%);text-align:right}
+.tag{color:#11d9e8;font-size:13px;font-weight:bold}
+h1{font-size:clamp(34px,6vw,58px);margin:15px 0}
+.hero p{color:#b5c8d8;line-height:1.9;max-width:550px}
+.btn{display:inline-block;margin-top:18px;padding:13px 22px;background:#11d9e8;color:#071321;border-radius:9px;text-decoration:none;font-weight:bold}
+main{padding:25px 6%}
+.section-title{display:flex;align-items:center;gap:10px;margin:35px 0 18px}
+.section-title span{width:5px;height:25px;background:#11d9e8;border-radius:5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.card{background:#10243a;border:1px solid #1b3851;border-radius:15px;padding:20px;min-height:130px}
+.card h3{margin:8px 0;color:#fff}
+.card p{color:#a9bdce;line-height:1.7;font-size:14px}
+.symbol{font-size:27px}
+footer{text-align:center;padding:30px;color:#8298aa;background:#0c1d30;margin-top:40px}
 </style>
 </head>
 <body>
-
 <header>
 <div class="logo">DREADLOUK ⚽</div>
-<p>عالم كرة القدم والتوقعات الرياضية</p>
+<nav>
+<a href="#matches">المباريات</a>
+<a href="#leagues">الدوريات</a>
+<a href="#standings">الترتيب</a>
+<a href="#news">الأخبار</a>
+</nav>
 </header>
 
-<nav>
-<a href="#matches">مباريات اليوم</a>
-<a href="#predictions">التوقعات</a>
-<a href="#results">النتائج</a>
-<a href="#news">الأخبار</a>
-<a href="#contests">المسابقات</a>
-</nav>
-
-<div class="hero">
-<h1>أهلاً بك في DREADLOUK</h1>
-<p>تابع عالم كرة القدم واكتشف المباريات والتوقعات والأخبار الرياضية في مكان واحد.</p>
-</div>
-
-<section id="matches">
-<h2>⚽ مباريات اليوم</h2>
-<div class="cards">
-<div class="card">
-<h3>المباراة الأولى</h3>
-<p>الفريق الأول × الفريق الثاني</p>
-<p class="tag">موعد المباراة: يضاف لاحقاً</p>
-</div>
-<div class="card">
-<h3>المباراة الثانية</h3>
-<p>الفريق الثالث × الفريق الرابع</p>
-<p class="tag">موعد المباراة: يضاف لاحقاً</p>
-</div>
-</div>
+<section class="hero">
+<div class="tag">عالم كرة القدم بين يديك</div>
+<h1>عِش تفاصيل<br>كرة القدم</h1>
+<p>تابع أحدث المباريات والنتائج والبطولات وإحصائيات الفرق واللاعبين في مكان واحد.</p>
+<a class="btn" href="#matches">اكتشف الموقع</a>
 </section>
 
-<section id="predictions">
-<h2>🎯 توقعات كرة القدم</h2>
+<main>
+<div class="section-title" id="matches"><span></span><h2>المباريات</h2></div>
 <div class="cards">
-<div class="card">
-<h3>توقعات المباريات</h3>
-<p>تحليلات رياضية وقراءة لمستوى الفرق قبل المباريات.</p>
+<div class="card"><div class="symbol">⚽</div><h3>مباريات اليوم</h3><p>تابع جدول مباريات اليوم ومواعيد انطلاقها.</p></div>
+<div class="card"><div class="symbol">📅</div><h3>المباريات القادمة</h3><p>تعرّف على المواجهات القادمة ومواعيدها.</p></div>
+<div class="card"><div class="symbol">🏁</div><h3>النتائج</h3><p>تابع نتائج المباريات المنتهية.</p></div>
 </div>
-<div class="card">
-<h3>توقع اليوم</h3>
-<p>مساحة لإضافة توقعاتك وتحليلاتك الرياضية اليومية.</p>
-</div>
-</div>
-</section>
 
-<section id="results">
-<h2>🏆 نتائج المباريات</h2>
+<div class="section-title" id="leagues"><span></span><h2>الدوريات والبطولات</h2></div>
 <div class="cards">
-<div class="card">
-<h3>النتائج الأخيرة</h3>
-<p>ستظهر هنا نتائج المباريات بعد إضافتها وتحديثها.</p>
+<div class="card"><div class="symbol">🏆</div><h3>دوري أبطال أوروبا</h3><p>أخبار ومباريات البطولة الأوروبية.</p></div>
+<div class="card"><div class="symbol">🇪🇸</div><h3>الدوري الإسباني</h3><p>الفرق والمواجهات والنتائج.</p></div>
+<div class="card"><div class="symbol">🇬🇧</div><h3>الدوري الإنجليزي</h3><p>أخبار ونتائج الدوري الممتاز.</p></div>
+<div class="card"><div class="symbol">🇮🇹</div><h3>الدوري الإيطالي</h3><p>تابع منافسات الكالتشيو.</p></div>
+<div class="card"><div class="symbol">🇩🇪</div><h3>الدوري الألماني</h3><p>مباريات وترتيب الفرق.</p></div>
+<div class="card"><div class="symbol">🇫🇷</div><h3>الدوري الفرنسي</h3><p>آخر أخبار ومباريات الدوري.</p></div>
 </div>
-</div>
-</section>
 
-<section id="news">
-<h2>📰 أخبار كرة القدم</h2>
+<div class="section-title" id="standings"><span></span><h2>الترتيب والإحصائيات</h2></div>
 <div class="cards">
-<div class="card">
-<h3>أخبار عالمية</h3>
-<p>تابع آخر أخبار الأندية والبطولات العالمية.</p>
+<div class="card"><div class="symbol">📊</div><h3>ترتيب الفرق</h3><p>مراكز الفرق والنقاط في البطولات.</p></div>
+<div class="card"><div class="symbol">👟</div><h3>إحصائيات اللاعبين</h3><p>الأهداف والتمريرات والأرقام.</p></div>
 </div>
-<div class="card">
-<h3>أخبار الانتقالات</h3>
-<p>أخبار اللاعبين وانتقالات الأندية.</p>
-</div>
-</div>
-</section>
 
-<section id="contests">
-<h2>🎁 مسابقات DREADLOUK</h2>
+<div class="section-title" id="news"><span></span><h2>أخبار كرة القدم</h2></div>
 <div class="cards">
-<div class="card">
-<h3>مسابقات رياضية</h3>
-<p>مسابقات ترفيهية وأسئلة عن كرة القدم.</p>
+<div class="card"><div class="symbol">📰</div><h3>آخر الأخبار</h3><p>تابع أخبار الأندية واللاعبين والبطولات.</p></div>
+<div class="card"><div class="symbol">⭐</div><h3>نجوم الكرة</h3><p>معلومات وإحصائيات عن أبرز اللاعبين.</p></div>
 </div>
-<div class="card">
-<h3>الهدايا</h3>
-<p>تابع الإعلانات عن المسابقات والهدايا القادمة.</p>
-</div>
-</div>
-</section>
+</main>
 
 <footer>
-<p>DREADLOUK ⚽</p>
-<p>جميع الحقوق محفوظة © 2026</p>
-<p>المحتوى الرياضي للتسلية والتحليل، والتوقعات ليست نتائج مضمونة.</p>
+<strong>DREADLOUK ⚽</strong>
+<p>كل تفاصيل كرة القدم في مكان واحد</p>
 </footer>
-
 </body>
 </html>
