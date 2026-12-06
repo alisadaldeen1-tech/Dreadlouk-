@@ -4,90 +4,122 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DREADLOUK</title>
-
+<title>DREADLOUK | عالم كرة القدم</title>
 <style>
-body {
-  background: #101820;
-  color: white;
-  text-align: center;
-  font-family: Arial;
-  margin: 0;
-  padding: 20px;
-}
-h1 {
-  color: #00e676;
-  font-size: 36px;
-}
-.card {
-  background: #202b35;
-  padding: 20px;
-  margin: 20px 0;
-  border-radius: 15px;
-}
-input, select, button {
-  display: block;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 13px;
-  margin: 12px 0;
-  border-radius: 9px;
-  font-size: 17px;
-}
-button {
-  background: #00e676;
-  border: none;
-  font-weight: bold;
-  cursor: pointer;
-}
-#result {
-  color: #00e676;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:white;font-family:Arial,sans-serif}
+header{background:#101b30;padding:22px 12px;text-align:center;border-bottom:3px solid #00c2d2}
+.logo{font-size:30px;font-weight:bold;color:#00c2d2}
+header p{color:#ddd}
+nav{display:flex;justify-content:center;flex-wrap:wrap;background:#14233b;gap:8px;padding:12px}
+nav a{color:white;text-decoration:none;padding:9px 12px;border-radius:7px}
+nav a:hover{background:#00aebe}
+.hero{text-align:center;padding:45px 15px;background:linear-gradient(135deg,#101b30,#07516b)}
+.hero h1{font-size:29px;color:#00d5e5}
+.hero p{color:#eee;line-height:1.8}
+section{padding:28px 15px;max-width:1000px;margin:auto}
+h2{color:#00d5e5;border-right:4px solid #00d5e5;padding-right:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:#14233b;padding:18px;border-radius:12px;border:1px solid #263c58}
+.card h3{color:#00d5e5}
+.card p{color:#ddd;line-height:1.7}
+.tag{color:#00d5e5;font-weight:bold}
+footer{text-align:center;background:#101b30;padding:25px;color:#bbb}
 </style>
 </head>
-
 <body>
 
-<h1>DREADLOUK ⚽</h1>
-<p>توقعات كرة القدم اليومية</p>
+<header>
+<div class="logo">DREADLOUK ⚽</div>
+<p>عالم كرة القدم والتوقعات الرياضية</p>
+</header>
 
-<div class="card">
-<h2>⚽ مباراة اليوم</h2>
-<h3>ريال مدريد × برشلونة</h3>
-<p>شاركنا توقعك للمباراة</p>
+<nav>
+<a href="#matches">مباريات اليوم</a>
+<a href="#predictions">التوقعات</a>
+<a href="#results">النتائج</a>
+<a href="#news">الأخبار</a>
+<a href="#contests">المسابقات</a>
+</nav>
 
-<input id="name" placeholder="اكتب اسمك">
-
-<select id="team">
-<option value="">اختر توقعك</option>
-<option>ريال مدريد</option>
-<option>برشلونة</option>
-<option>تعادل</option>
-</select>
-
-<input id="score" placeholder="النتيجة المتوقعة مثال 2-1">
-
-<button onclick="sendPrediction()">إرسال التوقع</button>
-
-<p id="result"></p>
+<div class="hero">
+<h1>أهلاً بك في DREADLOUK</h1>
+<p>تابع عالم كرة القدم واكتشف المباريات والتوقعات والأخبار الرياضية في مكان واحد.</p>
 </div>
 
-<script>
-function sendPrediction() {
-  let name = document.getElementById("name").value;
-  let team = document.getElementById("team").value;
-  let score = document.getElementById("score").value;
+<section id="matches">
+<h2>⚽ مباريات اليوم</h2>
+<div class="cards">
+<div class="card">
+<h3>المباراة الأولى</h3>
+<p>الفريق الأول × الفريق الثاني</p>
+<p class="tag">موعد المباراة: يضاف لاحقاً</p>
+</div>
+<div class="card">
+<h3>المباراة الثانية</h3>
+<p>الفريق الثالث × الفريق الرابع</p>
+<p class="tag">موعد المباراة: يضاف لاحقاً</p>
+</div>
+</div>
+</section>
 
-  if (!name || !team || !score) {
-    alert("يرجى تعبئة جميع الخانات");
-    return;
-  }
+<section id="predictions">
+<h2>🎯 توقعات كرة القدم</h2>
+<div class="cards">
+<div class="card">
+<h3>توقعات المباريات</h3>
+<p>تحليلات رياضية وقراءة لمستوى الفرق قبل المباريات.</p>
+</div>
+<div class="card">
+<h3>توقع اليوم</h3>
+<p>مساحة لإضافة توقعاتك وتحليلاتك الرياضية اليومية.</p>
+</div>
+</div>
+</section>
 
-  document.getElementById("result").innerText =
-    "شكراً " + name + "، تم تسجيل توقعك: " +
-    team + " بنتيجة " + score;
-}
-</script>
+<section id="results">
+<h2>🏆 نتائج المباريات</h2>
+<div class="cards">
+<div class="card">
+<h3>النتائج الأخيرة</h3>
+<p>ستظهر هنا نتائج المباريات بعد إضافتها وتحديثها.</p>
+</div>
+</div>
+</section>
+
+<section id="news">
+<h2>📰 أخبار كرة القدم</h2>
+<div class="cards">
+<div class="card">
+<h3>أخبار عالمية</h3>
+<p>تابع آخر أخبار الأندية والبطولات العالمية.</p>
+</div>
+<div class="card">
+<h3>أخبار الانتقالات</h3>
+<p>أخبار اللاعبين وانتقالات الأندية.</p>
+</div>
+</div>
+</section>
+
+<section id="contests">
+<h2>🎁 مسابقات DREADLOUK</h2>
+<div class="cards">
+<div class="card">
+<h3>مسابقات رياضية</h3>
+<p>مسابقات ترفيهية وأسئلة عن كرة القدم.</p>
+</div>
+<div class="card">
+<h3>الهدايا</h3>
+<p>تابع الإعلانات عن المسابقات والهدايا القادمة.</p>
+</div>
+</div>
+</section>
+
+<footer>
+<p>DREADLOUK ⚽</p>
+<p>جميع الحقوق محفوظة © 2026</p>
+<p>المحتوى الرياضي للتسلية والتحليل، والتوقعات ليست نتائج مضمونة.</p>
+</footer>
 
 </body>
 </html>
