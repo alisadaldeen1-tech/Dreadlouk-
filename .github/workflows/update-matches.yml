@@ -1,5 +1,5 @@
 
-name: تحديث مباريات DREADLOUK
+name: DREADLOUK Football Updates
 
 on:
   workflow_dispatch:
@@ -14,72 +14,49 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: تنزيل ملفات الموقع
+      - name: Checkout website
         uses: actions/checkout@v4
 
-      - name: جلب مباريات كرة القدم
+      - name: Check API key
+        env:
+          FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
+        run: |
+          if [ -z "$FOOTBALL_API_KEY" ]; then
+            echo "ERROR: API key is missing."
+            exit 1
+          fi
+
+      - name: Download football matches
         env:
           FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
         run: |
           set -euo pipefail
-
-          if [ -z "${FOOTBALL_API_KEY:-}" ]; then
-            echo "خطأ: لم يتم العثور على مفتاح FOOTBALL_API_KEY."
-            exit 1
-          fi
 
           mkdir -p data
 
           START=$(date -u +%F)
           END=$(date -u -d "+30 days" +%F)
 
-          echo "جلب المباريات من $START إلى $END"
+          echo "Downloading matches from $START to $END"
 
-          HTTP_CODE=$(curl -sS \
-            -o response.json \
-            -w "%{http_code}" \
+          curl --fail --silent --show-error \
+            --retry 3 \
+            --retry-delay 5 \
             --get "https://api.football-data.org/v4/matches" \
             --data-urlencode "dateFrom=$START" \
             --data-urlencode "dateTo=$END" \
-            -H "X-Auth-Token: $FOOTBALL_API_KEY")
+            -H "X-Auth-Token: $FOOTBALL_API_KEY" \
+            -o data/matches.json
 
-          echo "رمز استجابة الخادم: $HTTP_CODE"
-
-          if [ "$HTTP_CODE" != "200" ]; then
-            echo "فشل جلب المباريات. تفاصيل رد الخادم:"
-            cat response.json
-            exit 1
-          fi
-
-          python3 - <<'PY'
+          python3 -c '
           import json
-          import sys
+          with open("data/matches.json", encoding="utf-8") as f:
+              data = json.load(f)
+          assert isinstance(data.get("matches"), list), "Invalid matches data"
+          print("Matches downloaded:", len(data["matches"]))
+          '
 
-          try:
-              with open("response.json", "r", encoding="utf-8") as f:
-                  data = json.load(f)
-
-              if not isinstance(data, dict):
-                  raise ValueError("البيانات المستلمة ليست بصيغة صحيحة")
-
-              if "matches" not in data:
-                  raise ValueError("لم نجد قائمة المباريات في رد الخادم")
-
-              if not isinstance(data["matches"], list):
-                  raise ValueError("قائمة المباريات ليست بصيغة صحيحة")
-
-              with open("data/matches.json", "w", encoding="utf-8") as f:
-                  json.dump(data, f, ensure_ascii=False, indent=2)
-
-              print("تم حفظ ملف المباريات بنجاح")
-              print("عدد المباريات:", len(data["matches"]))
-
-          except Exception as e:
-              print("خطأ في معالجة البيانات:", str(e))
-              sys.exit(1)
-          PY
-
-      - name: حفظ التحديثات في GitHub
+      - name: Save updated matches
         run: |
           set -e
 
@@ -89,8 +66,8 @@ jobs:
           git add data/matches.json
 
           if git diff --cached --quiet; then
-            echo "لا توجد تغييرات جديدة في المباريات."
+            echo "No new match data."
           else
-            git commit -m "تحديث مباريات كرة القدم"
+            git commit -m "Update football matches"
             git push
           fi
